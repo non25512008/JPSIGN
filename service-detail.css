@@ -1,0 +1,197 @@
+/* ========== Service Detail Pages — Sticky Reveal ========== */
+
+/* Hero — Sticks to top, content scrolls over it */
+.svc-detail-hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 0;
+  z-index: 1;
+}
+.svc-detail-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 12s ease-out;
+}
+.svc-detail-hero:hover .svc-detail-hero-bg {
+  transform: scale(1.06);
+}
+.svc-detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.2) 0%,
+    rgba(0,0,0,.6) 100%
+  );
+}
+.svc-detail-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 120px 24px 80px;
+  width: 100%;
+}
+.svc-detail-hero-content .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,.85);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  transition: all .3s ease;
+  padding: 10px 24px;
+  border-radius: 50px;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.2);
+}
+.svc-detail-hero-content .back-link:hover {
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  transform: translateX(-6px);
+}
+.svc-detail-hero-content h1 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 40px rgba(0,0,0,.4);
+  line-height: 1.15;
+}
+.svc-detail-hero-content p {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,.8);
+  max-width: 550px;
+  line-height: 1.8;
+}
+
+/* Content Section — Scrolls over the sticky hero */
+.svc-detail-content {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border-radius: 28px 28px 0 0;
+  margin-top: -40px;
+  padding: 70px 0 80px;
+  box-shadow: 0 -20px 60px rgba(0,0,0,.15);
+}
+.svc-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Info side */
+.svc-detail-info h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+.svc-detail-desc {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--gray);
+  margin-bottom: 32px;
+}
+.svc-detail-features h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--black);
+}
+.svc-detail-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+}
+.svc-detail-features li {
+  padding: 12px 0;
+  font-size: 0.95rem;
+  color: var(--dark);
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.svc-detail-features li:last-child {
+  border-bottom: none;
+}
+
+/* Gallery side */
+.svc-detail-gallery h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--black);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.gallery-item {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  height: 200px;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+.gallery-item:first-child {
+  grid-column: span 2;
+  height: 280px;
+}
+
+/* CTA + Footer need z-index above sticky hero */
+.svc-detail-content ~ .cta {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+}
+.svc-detail-content ~ .footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .svc-detail-hero {
+    height: 70vh;
+  }
+  .svc-detail-hero-content {
+    padding: 80px 20px 50px;
+  }
+  .svc-detail-hero-content h1 {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+  .svc-detail-content {
+    border-radius: 20px 20px 0 0;
+    padding: 50px 0 60px;
+    margin-top: -30px;
+  }
+  .svc-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-item:first-child {
+    height: 200px;
+  }
+  .gallery-item {
+    height: 160px;
+  }
+}
